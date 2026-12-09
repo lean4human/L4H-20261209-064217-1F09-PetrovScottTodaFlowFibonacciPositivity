@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is there an $R>0$ such that, for every Stieltjes measure $\\nu$ whose initial Jacobi parameters $(\\vec x(0),\\vec y(0))$ are Fibonacci positive, the Toda parameters $(\\vec x(\\varrho),\\vec y(\\varrho))$ are Fibonacci positive for every $\\varrho\\in(-R,0]$?",
+      "id": "common-time-interval",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ R : ℝ, 0 < R ∧\n    ∀ ν : Measure ℝ, PetrovScottToda.StieltjesMeasure ν →\n      PetrovScottToda.FibonacciPositive (PetrovScottToda.x ν 0) (PetrovScottToda.y ν 0) →\n      ∀ ϱ : ℝ, -R < ϱ → ϱ ≤ 0 →\n        PetrovScottToda.FibonacciPositive (PetrovScottToda.x ν ϱ) (PetrovScottToda.y ν ϱ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\nu$ be a nonnegative Borel measure on $[0,\\infty)$ with infinite support and finite moments of every order, including its total mass.",
+      "id": "stieltjes-measure",
+      "lean_fragment": "def PetrovScottToda.StieltjesMeasure (ν : Measure ℝ) : Prop :=\n  ν (Set.Iio 0) = 0 ∧ ν.support.Infinite ∧\n    ∀ n : ℕ, Integrable (fun t : ℝ => t ^ n) ν",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Fibonacci word is a finite word in $1$ and $2$. Fibonacci positivity means that every biserial clone Schur evaluation $s_w(\\vec x\\mid\\vec y)$ is strictly positive. By the criterion in §4.1 this is equivalent to $A_n>0$ and $B_k^{(r)}>0$ for all $n,k,r\\ge0$.",
+      "id": "strict-fibonacci-positivity",
+      "lean_fragment": "def PetrovScottToda.FibonacciPositive (x y : ℕ → ℝ) : Prop :=\n  (∀ n : ℕ, 0 < PetrovScottToda.A x y n) ∧\n    (∀ k r : ℕ, 0 < PetrovScottToda.B x y k r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $A_n$ is the size-$n$ tridiagonal determinant with diagonal $x_1,x_2,\\ldots$, superdiagonal $y_1,y_2,\\ldots$ and subdiagonal $1$.",
+      "id": "A-determinants",
+      "lean_fragment": "noncomputable def PetrovScottToda.A (x y : ℕ → ℝ) (n : ℕ) : ℝ :=\n  Matrix.det (Matrix.of fun i j : Fin n =>\n    if i = j then x (i.val + 1)\n    else if j.val = i.val + 1 then y (i.val + 1)\n    else if i.val = j.val + 1 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The size-$(k+1)$ determinant $B_k^{(r)}$ has diagonal $y_{r+1},x_{r+3},x_{r+4},\\ldots$, superdiagonal $x_{r+1}y_{r+2},y_{r+3},y_{r+4},\\ldots$ and subdiagonal $1$. In particular $A_0=1$ and $B_0^{(r)}=y_{r+1}$.",
+      "id": "shifted-B-determinants",
+      "lean_fragment": "noncomputable def PetrovScottToda.B (x y : ℕ → ℝ) (k r : ℕ) : ℝ :=\n  Matrix.det (Matrix.of fun i j : Fin (k + 1) =>\n    if i.val = 0 ∧ j.val = 0 then y (r + 1)\n    else if i.val = 0 ∧ j.val = 1 then x (r + 1) * y (r + 2)\n    else if i = j then x (r + i.val + 2)\n    else if j.val = i.val + 1 then y (r + i.val + 2)\n    else if i.val = j.val + 1 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\varrho\\le0$, put\n$$a_m(\\varrho)=\\int_{[0,\\infty)} t^m e^{\\varrho t}\\,d\\nu(t),\\qquad H_n^{(s)}(\\varrho)=\\bigl(a_{i+j+s}(\\varrho)\\bigr)_{0\\le i,j<n}.$$",
+      "id": "exponential-tilt",
+      "lean_fragment": "noncomputable def PetrovScottToda.hankel (ν : Measure ℝ) (ϱ : ℝ) (n shift : ℕ) :\n    Matrix (Fin n) (Fin n) ℝ :=\n  Matrix.of fun i j =>\n    ∫ t : ℝ, t ^ (i.val + j.val + shift) * Real.exp (ϱ * t) ∂ν",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each time write $\\Delta_n=\\det H_n^{(0)}$ and $T_n=\\operatorname{tr}\\bigl((H_n^{(0)})^{-1}H_n^{(1)}\\bigr)$, with $\\Delta_0=1$ and $T_0=0$. Equation (7.5) gives, for $n\\ge1$,\n$$x_n(\\varrho)=T_n-T_{n-1},\\qquad y_n(\\varrho)=\\frac{\\Delta_{n-1}\\Delta_{n+1}}{\\Delta_n^2}.$$",
+      "id": "hankel-jacobi-parameters",
+      "lean_fragment": "noncomputable def PetrovScottToda.delta (ν : Measure ℝ) (ϱ : ℝ) (n : ℕ) : ℝ :=\n  (PetrovScottToda.hankel ν ϱ n 0).det\n\n/-- The trace of the product of the inverse unshifted matrix and the shifted matrix. -/\nnoncomputable def PetrovScottToda.hankelTrace (ν : Measure ℝ) (ϱ : ℝ) (n : ℕ) : ℝ :=\n  ((PetrovScottToda.hankel ν ϱ n 0)⁻¹ * PetrovScottToda.hankel ν ϱ n 1).trace\n\n/-- The diagonal sequence of the Toda flow from (7.5), indexed from one. -/\nnoncomputable def PetrovScottToda.x (ν : Measure ℝ) (ϱ : ℝ) : ℕ → ℝ\n  | 0 => 0\n  | n + 1 =>\n      PetrovScottToda.hankelTrace ν ϱ (n + 1) - PetrovScottToda.hankelTrace ν ϱ n\n\n/-- The superdiagonal sequence of the Toda flow from (7.5), with the boundary value\n`y₀ = 0` for the chain equation. -/\nnoncomputable def PetrovScottToda.y (ν : Measure ℝ) (ϱ : ℝ) : ℕ → ℝ\n  | 0 => 0\n  | n + 1 =>\n      PetrovScottToda.delta ν ϱ n * PetrovScottToda.delta ν ϱ (n + 2) /\n        (PetrovScottToda.delta ν ϱ (n + 1)) ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9f24a0bcb9049387f7dab1105bc8e8e6d0a9302b",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a single R>0 valid for every initially Fibonacci-positive Stieltjes trajectory and every time in (−R,0], using the explicit Jacobi formulas (7.5).",
+      "credit": "Leonid Petrov and Jeanne Scott pose Problem 7.5 in §7.2, p. 38 of arXiv:2412.21126v2, dated 14 August 2025. They give the Poisson trajectory in Example 7.3 and leave the general question open.",
+      "motivation": "For nonpositive time, exponential reweighting preserves the strong Stieltjes property and hence Jacobi total positivity. Problem 7.5 asks whether it also preserves the stricter Young–Fibonacci inequalities.",
+      "statement": "Is there an $R>0$ such that, for every Stieltjes measure $\\nu$ whose initial Jacobi parameters $(\\vec x(0),\\vec y(0))$ are Fibonacci positive, the Toda parameters $(\\vec x(\\varrho),\\vec y(\\varrho))$ are Fibonacci positive for every $\\varrho\\in(-R,0]$?",
+      "title": "Petrov–Scott Problem 7.5 on the Toda flow and Fibonacci positivity"
+    },
+    "zh": {
+      "contribution": "目标要求一个共用的 R>0，使每个初始具有 Fibonacci 正性的 Stieltjes 轨道在 (−R,0] 的全部时间仍满足严格正性。Jacobi 参数采用式 (7.5)。",
+      "credit": "Leonid Petrov 与 Jeanne Scott 在 arXiv:2412.21126v2（2025 年 8 月 14 日）第 38 页第 7.2 节提出第 7.5 题，并在例 7.3 给出 Poisson 轨道。一般情形在该版本留待研究。",
+      "motivation": "指数重加权在非正时间保持强 Stieltjes 性质，从而保持 Jacobi 矩阵的全正性。第 7.5 题问它能否保持 Young–Fibonacci 格上更强的正性条件。",
+      "statement": "是否存在 $R>0$，使得对每个初始 Jacobi 参数 $(\\vec x(0),\\vec y(0))$ 具有 Fibonacci 正性的 Stieltjes 测度 $\\nu$，其 Toda 参数 $(\\vec x(\\varrho),\\vec y(\\varrho))$ 对所有 $\\varrho\\in(-R,0]$ 仍具有 Fibonacci 正性？",
+      "title": "Toda 流能否保持 Fibonacci 正性（Petrov–Scott 第 7.5 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-064217-1F09-PetrovScottTodaFlowFibonacciPositivity",
+  "review_scope": {
+    "boundary_cases": "The interval includes zero and excludes −R. Empty size gives A_0=Δ_0=1 and T_0=0. The one-entry shifted B determinant equals y_(r+1).",
+    "correspondence": {
+      "conclusion": "There exists a single R>0 for which the Jacobi sequences of every such measure remain strictly Fibonacci positive at every time in (−R,0].",
+      "correspondence": "The Lean binders encode the common interval. Finite matrices implement the one-based determinants and the measure integrals implement the moments in the explicit Toda solution.",
+      "definitions": "Definition 2.5 and §4.1 identify strict positivity of the word evaluations with the two determinant families. Section 7.2 obtains the time-dependent pair from two Hankel matrices of the tilted Stieltjes measure.",
+      "hypotheses": "The initial measure has infinite support in [0,∞) and all moments finite, and its initial Jacobi sequences satisfy every A and shifted B inequality strictly.",
+      "reviewer": "site-review-4wuWQHrG3GPho8VK5MsvU2u3M1_EcwS9Ud9eVYkQIqo",
+      "scope": "This is the dynamical preservation question in Problem 7.5. Problem 7.4 asks for characterization of moment sequences and measures, and Example 7.3 establishes preservation for one Poisson trajectory.",
+      "source_statement": "The preservation question is Problem 7.5 in §7.2, p. 38 of Petrov and Scott’s arXiv:2412.21126v2, with the Toda solution in equation (7.5), p. 37."
+    },
+    "dependencies": "The correspondence uses equations (2.10), (2.11), (7.5), Definition 4.1 and Theorem 7.1. The frozen Lean file elaborates with Lean 4.35.0 and Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Times and Jacobi entries are real, with positive one-based Jacobi indices and nonnegative sizes and shifts. The Borel measures on ℝ give zero mass to the negative half-line.",
+    "nonvacuity": "The intensity-one Poisson law has infinite support, finite moments of all orders and Fibonacci-positive parameters at time zero by Example 7.3. Positive Hankel Gram forms ensure the general formulas are defined.",
+    "preparer": "site-publication-9f24a0bcb9049387f7dab1105bc8e8e6d0a9302b",
+    "reviewer": "site-review-4wuWQHrG3GPho8VK5MsvU2u3M1_EcwS9Ud9eVYkQIqo",
+    "source_sha256": "7cd4bcefbe88126cd067c288ba2d386dcef9c30795245be42df849d2f03855fe",
+    "target_digest": "3f0fe38a3da501fbbd98ea0777fcf2258514fdb19530fe028d7169b5b3fdeecd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Leonid Petrov",
+      "Jeanne Scott"
+    ],
+    "locator": "arXiv:2412.21126v2, Problem 7.5, §7.2, printed and PDF p. 38. The Toda solution is equation (7.5) on p. 37.",
+    "path": "README.md",
+    "prior_credit": "Petrov and Scott pose Problem 7.5. Theorem 7.1 gives the Stieltjes correspondence used to define the Toda trajectory, and Example 7.3 gives preservation along the Poisson trajectory starting at intensity one.",
+    "revision": "9f24a0bcb9049387f7dab1105bc8e8e6d0a9302b",
+    "sha256": "7cd4bcefbe88126cd067c288ba2d386dcef9c30795245be42df849d2f03855fe"
+  },
+  "source_digest": "7cd4bcefbe88126cd067c288ba2d386dcef9c30795245be42df849d2f03855fe",
+  "sources": {
+    "README.md": {
+      "sha256": "7cd4bcefbe88126cd067c288ba2d386dcef9c30795245be42df849d2f03855fe"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Exp\nimport Mathlib.LinearAlgebra.Matrix.NonsingularInverse\nimport Mathlib.LinearAlgebra.Matrix.Trace\nimport Mathlib.MeasureTheory.Integral.Bochner.Basic\nimport Mathlib.MeasureTheory.Measure.Support\n\nopen MeasureTheory\n\n/-- The determinant \\(A_n\\) of (2.10), with the source's one-based sequence indices. -/\nnoncomputable def PetrovScottToda.A (x y : ℕ → ℝ) (n : ℕ) : ℝ :=\n  Matrix.det (Matrix.of fun i j : Fin n =>\n    if i = j then x (i.val + 1)\n    else if j.val = i.val + 1 then y (i.val + 1)\n    else if i.val = j.val + 1 then 1 else 0)\n\n/-- The determinant \\(B_k\\) of (2.10) after shifting both sequences by \\(r\\). -/\nnoncomputable def PetrovScottToda.B (x y : ℕ → ℝ) (k r : ℕ) : ℝ :=\n  Matrix.det (Matrix.of fun i j : Fin (k + 1) =>\n    if i.val = 0 ∧ j.val = 0 then y (r + 1)\n    else if i.val = 0 ∧ j.val = 1 then x (r + 1) * y (r + 2)\n    else if i = j then x (r + i.val + 2)\n    else if j.val = i.val + 1 then y (r + i.val + 2)\n    else if i.val = j.val + 1 then 1 else 0)\n\n/-- The equivalent determinant criterion for strict Fibonacci positivity in §4.1. -/\ndef PetrovScottToda.FibonacciPositive (x y : ℕ → ℝ) : Prop :=\n  (∀ n : ℕ, 0 < PetrovScottToda.A x y n) ∧\n    (∀ k r : ℕ, 0 < PetrovScottToda.B x y k r)\n\n/-- An infinitely supported nonnegative Borel measure on the nonnegative real axis\nwith all moments finite, as in §7.1. -/\ndef PetrovScottToda.StieltjesMeasure (ν : Measure ℝ) : Prop :=\n  ν (Set.Iio 0) = 0 ∧ ν.support.Infinite ∧\n    ∀ n : ℕ, Integrable (fun t : ℝ => t ^ n) ν\n\n/-- The Hankel matrix of the measure reweighted by `exp (ϱ * t)`.\nShift zero gives `Hₙ` of (7.5) and shift one gives its shifted Hankel matrix. -/\nnoncomputable def PetrovScottToda.hankel (ν : Measure ℝ) (ϱ : ℝ) (n shift : ℕ) :\n    Matrix (Fin n) (Fin n) ℝ :=\n  Matrix.of fun i j =>\n    ∫ t : ℝ, t ^ (i.val + j.val + shift) * Real.exp (ϱ * t) ∂ν\n\n/-- The determinant of the unshifted Hankel matrix, with `Δ₀ = 1`. -/\nnoncomputable def PetrovScottToda.delta (ν : Measure ℝ) (ϱ : ℝ) (n : ℕ) : ℝ :=\n  (PetrovScottToda.hankel ν ϱ n 0).det\n\n/-- The trace of the product of the inverse unshifted matrix and the shifted matrix. -/\nnoncomputable def PetrovScottToda.hankelTrace (ν : Measure ℝ) (ϱ : ℝ) (n : ℕ) : ℝ :=\n  ((PetrovScottToda.hankel ν ϱ n 0)⁻¹ * PetrovScottToda.hankel ν ϱ n 1).trace\n\n/-- The diagonal sequence of the Toda flow from (7.5), indexed from one. -/\nnoncomputable def PetrovScottToda.x (ν : Measure ℝ) (ϱ : ℝ) : ℕ → ℝ\n  | 0 => 0\n  | n + 1 =>\n      PetrovScottToda.hankelTrace ν ϱ (n + 1) - PetrovScottToda.hankelTrace ν ϱ n\n\n/-- The superdiagonal sequence of the Toda flow from (7.5), with the boundary value\n`y₀ = 0` for the chain equation. -/\nnoncomputable def PetrovScottToda.y (ν : Measure ℝ) (ϱ : ℝ) : ℕ → ℝ\n  | 0 => 0\n  | n + 1 =>\n      PetrovScottToda.delta ν ϱ n * PetrovScottToda.delta ν ϱ (n + 2) /\n        (PetrovScottToda.delta ν ϱ (n + 1)) ^ 2\n\n/-- Petrov–Scott Problem 7.5, preservation of the space of Fibonacci-positive\nspecializations for Toda times in a common left neighborhood of zero. -/\ndef wishpool_target_prop : Prop :=\n  ∃ R : ℝ, 0 < R ∧\n    ∀ ν : Measure ℝ, PetrovScottToda.StieltjesMeasure ν →\n      PetrovScottToda.FibonacciPositive (PetrovScottToda.x ν 0) (PetrovScottToda.y ν 0) →\n      ∀ ϱ : ℝ, -R < ϱ → ϱ ≤ 0 →\n        PetrovScottToda.FibonacciPositive (PetrovScottToda.x ν ϱ) (PetrovScottToda.y ν ϱ)\n",
+    "state": "preparing",
+    "target_digest": "3f0fe38a3da501fbbd98ea0777fcf2258514fdb19530fe028d7169b5b3fdeecd"
+  },
+  "target_id": "proposition"
+}

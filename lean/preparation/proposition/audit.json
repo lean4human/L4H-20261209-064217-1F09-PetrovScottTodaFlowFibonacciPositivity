@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Strict −R < ϱ excludes the left endpoint. The weak inequality ϱ ≤ 0 includes zero, where the conclusion specializes to the initial hypothesis.",
+      "clause": "common-time-interval",
+      "conclusion": "The consequent applies the same strict Fibonacci positivity predicate to the deformed parameters for every time in (−R,0], as asked on p. 38.",
+      "definitions": "The symbols x and y in this proposition are the Jacobi parameters at time ϱ from the exponential reweighting and Hankel solution in §7.2, pp. 36–37.",
+      "dependencies": "Theorem 7.1 and the §4.1 implication to total positivity supply at least one strong Stieltjes representation for every initially Fibonacci-positive pair. Equation (7.5) recovers its initial parameters.",
+      "hypotheses": "The two implications first require a strong Stieltjes representing measure and then strict Fibonacci positivity for its initial recurrence parameters at ϱ=0.",
+      "nonvacuity": "The intensity-one Poisson measure in Example 7.3 has support all nonnegative integers, finite moments and a Fibonacci-positive initial pair, so the initial class is inhabited.",
+      "quantifiers": "Problem 7.5 on p. 38 asks about preserving the space for all times in some interval. The existential R is outside the universal initial measure and time binders, so the same interval is used for the whole space.",
+      "scope_and_credit": "Leonid Petrov and Jeanne Scott pose Problem 7.5 on p. 38 of arXiv:2412.21126v2 and list it again in §18. Their Example 7.3 treats the Poisson trajectory.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The support condition permits mass at 0. At n=0 the integrand is one, so the zeroth moment is the finite total mass. Infinite support ensures positive mass.",
+      "clause": "stieltjes-measure",
+      "conclusion": "The predicate supplies the measure domain and all moment integrals used in the p. 36 exponential reweighting. The target additionally requires initial Fibonacci positivity.",
+      "definitions": "Mathlib Measure ℝ uses the Borel measurable structure and nonnegative extended-real masses. A measure giving no mass to Iio 0 is the zero extension of a measure on [0,∞).",
+      "dependencies": "Mathlib support is characterized by positive mass of every neighborhood. For a finite measure on ℝ this is the usual closed support used in §7.1.",
+      "hypotheses": "Section 7.1, p. 35 defines a strong Stieltjes sequence by a Borel representing measure on [0,∞) with infinite support and real moments. On that support t^n is nonnegative, so finite moments give Bochner integrability.",
+      "nonvacuity": "The Poisson law from Example 7.3 gives a finite positive measure in the domain. Positive scalar multiples also stay in the domain and give the same Jacobi parameters.",
+      "quantifiers": "Every nonnegative Borel measure with the stated support and moments is admitted, and the integrability condition ranges over every n in ℕ.",
+      "scope_and_credit": "Petrov and Scott use the strong Stieltjes/Jacobi correspondence in Theorem 7.1, crediting Sokal, to describe the trajectories in §7.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word has value A_0=1. The word 2 has value y_1. Taking k=0 retains the requirement y_(r+1)>0 at every shift.",
+      "clause": "strict-fibonacci-positivity",
+      "conclusion": "All word values are positive by induction from the two strict determinant conditions. Conversely all word values being positive gives A_n>0 and B_k^(r)>0 by taking the ratio with s_(1^r).",
+      "definitions": "By Definition 2.5, s_(1^n)=A_n and s_(1^k 2u)=B_k^(|u|)s_u. The shift is the sum of the letters of u. Choosing u=1^r realizes every r.",
+      "dependencies": "The correspondence follows from the finite word recursion (2.11) and its unbounded integer shifts. The two determinant families are the exact ingredients of §4.1.",
+      "hypotheses": "The Jacobi data take real values by Theorem 7.1. Even in the complex notation of Definition 4.1, strict positivity of all B_0^(r) and A_n makes every y and every x positive real by the A determinant recurrence.",
+      "nonvacuity": "The condition is stronger than total positivity of the Jacobi matrix in §4.1. For example the word 12 additionally requires y_1 x_3−x_1 y_2>0.",
+      "quantifiers": "The first universal binder ranges over all determinant sizes n and the second over all k and shifts r, matching Definition 4.1 and its equivalent criterion on p. 21.",
+      "scope_and_credit": "Petrov and Scott formulate strict Fibonacci positivity in Definition 4.1 and the biserial evaluations in Definition 2.5, based on Okada’s clone Schur functions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the empty determinant is one. At n=1 only the x_1 diagonal entry remains, giving the one-letter word 1.",
+      "clause": "A-determinants",
+      "conclusion": "Taking Matrix.det of the specified entries yields the paper’s A_n and gives the word evaluation s_(1^n) by (2.11).",
+      "definitions": "For the zero-based row i, the diagonal evaluates x_(i+1), the superdiagonal evaluates y_(i+1), and the subdiagonal equals one. All remaining entries are zero.",
+      "dependencies": "Matrix.of forms the finite indexed matrix, and Matrix.det uses the same determinant convention as the explicit tridiagonal display.",
+      "hypotheses": "For each finite size the determinant is real and defined for the whole sequence pair. The positivity predicate imposes strict sign on every size.",
+      "nonvacuity": "At n=2, the determinant is x_1 x_2−y_1, retaining the first inequality involving the superdiagonal.",
+      "quantifiers": "Equation (2.10), p. 15 gives a determinant of order n for each n≥0. Fin n contributes exactly those rows and columns.",
+      "scope_and_credit": "This determinant is the first display in Petrov and Scott’s equation (2.10) and the pure-ones branch of their Definition 2.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 only y_(r+1) remains. At r=0 the first upper entry is x_1y_2, the unshifted entry in (2.10).",
+      "clause": "shifted-B-determinants",
+      "conclusion": "The determinant formed by the Lean branches is B_k(x shifted by r | y shifted by r), the factor in the leading-ones then 2 branch of (2.11).",
+      "definitions": "At row zero the first two entries are y_(r+1) and x_(r+1)y_(r+2). At row i≥1 the general diagonal and upper diagonal formulas start with x_(r+3) and y_(r+3), and the lower diagonal is one.",
+      "dependencies": "Equation (2.10) fixes the original offsets and Remark 2.4 adds r to each sequence index. The Lean finite matrix applies these offsets entry by entry.",
+      "hypotheses": "Both sequences shift by the same nonnegative integer r as in Remark 2.4. Neither the size k nor the shift r has an upper bound.",
+      "nonvacuity": "At k=1 the determinant equals y_(r+1)x_(r+3)−x_(r+1)y_(r+2), exercising the special first row and the first ordinary diagonal entry.",
+      "quantifiers": "For every k,r≥0, Fin (k+1) implements the finite section of size k+1 of the shifted determinant in Remark 2.4 and §4.1.",
+      "scope_and_credit": "The family of shifted determinants is Petrov and Scott’s criterion in §4.1 and encodes the extra requirements beyond Jacobi total positivity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero time the exponential is one. For n=0 there are no entries. The left endpoint restriction is imposed by the outer proposition.",
+      "clause": "exponential-tilt",
+      "conclusion": "The two shifts give the exact moments a_(i+j)(ϱ) and a_(i+j+1)(ϱ) in the displays below equation (7.5).",
+      "definitions": "Integrating t^(i+j+shift) times exp(ϱt) against ν is the moment of the exponentially reweighted measure e^(ϱt)ν from §7.2.",
+      "dependencies": "The formula uses Bochner integration with the stated moment bounds, so it also applies at zero to measures having no finite positive-time exponential moment.",
+      "hypotheses": "For t≥0 and ϱ≤0 the exponential lies in (0,1]. It bounds each tilted monomial by the integrable absolute monomial and preserves null sets, hence infinite support.",
+      "nonvacuity": "The quadratic form of the unshifted positive-order matrix is the tilted integral of the square of the associated polynomial. A nonzero polynomial has finitely many zeros, which cannot carry the infinite support.",
+      "quantifiers": "Each matrix entry is computed for row i and column j in Fin n, and shifts zero and one instantiate the two Hankel matrices on p. 37.",
+      "scope_and_credit": "Petrov and Scott recall the exponential reweighting construction in §7.2, citing their Toda sources [GS97, NZ04], and use it in Problem 7.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty determinant is one and the empty trace is zero. Thus x_1=a_1/a_0. The zero-index extension of y supplies y_0=0 for the chain equation, and x_0 is unused.",
+      "clause": "hankel-jacobi-parameters",
+      "conclusion": "The successor formulas produce the real Jacobi sequences at time ϱ. At ϱ=0 the paper explicitly recovers the original specialization.",
+      "definitions": "Delta is the unshifted determinant and the trace uses its inverse multiplied by the shift-one matrix. For n≥1 the two expressions are T_n−T_(n−1) and Δ_(n−1)Δ_(n+1)/Δ_n².",
+      "dependencies": "Mathlib’s finite matrix determinant, nonsingular inverse and trace implement the displayed operations. The positivity of the Hankel matrices ensures the inverse is nonsingular on the quantified domain.",
+      "hypotheses": "The infinite-support moment condition makes every finite Hankel Gram matrix positive definite, and Δ_n>0 for n≥1. Consequently the inverse and divisions agree with the ordinary operations in (7.5).",
+      "nonvacuity": "For n=1 the determinant quotient yields y_1=(a_0a_2−a_1²)/a_0², the normalized variance and the value given immediately after (7.5).",
+      "quantifiers": "Equation (7.5), p. 37, gives x_n and y_n for every positive integer n. The successor branches of the Lean functions cover exactly these indices.",
+      "scope_and_credit": "This is the Hankel solution recorded by Petrov and Scott for the Toda flow in §7.2. Their printed shifted Charlier comparison is separate from the definition in equation (7.5).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "12e2da9cd6534472e6cf0e8bd479e748fd3966ba8a997b901b20338d4b4dc55f",
+  "repository": "lean4human/L4H-20261209-064217-1F09-PetrovScottTodaFlowFibonacciPositivity",
+  "reviewer_operation": "site-review-4wuWQHrG3GPho8VK5MsvU2u3M1_EcwS9Ud9eVYkQIqo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete question on p. 38 of arXiv:2412.21126v2 uses one interval for preservation of the full space of Fibonacci-positive specializations, with −R excluded and zero included. The initial pair is recovered from every representing ν by §7.1 and (7.5). Every Fibonacci-positive pair has such a representation by the implication to total positivity in §4.1, the formal Motzkin moments and Theorem 7.1. All represented trajectories are covered, including when the moment representation is nonunique. At each admissible time the two Hankel matrices are formed by all moments of the exponential tilt, and the determinants and trace differences produce the Jacobi parameters. The A and shifted B inequalities are equivalent to positivity of every word by (2.11), including all shifts and the empty word. Section 18 recalls the same dynamical question. The adjacent Problem 7.4 and the Poisson example have their own scopes.",
+  "source_digest": "7cd4bcefbe88126cd067c288ba2d386dcef9c30795245be42df849d2f03855fe",
+  "target_id": "proposition"
+}
