@@ -24,6 +24,30 @@
           "value": "Toda 流在非正时间保持 Jacobi 矩阵的全正性。本题问在零点的一个左邻域内，这个流能否同时保持 Young–Fibonacci 格上所有克隆 Schur 函数对应的行列式不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "The interval includes zero and excludes −R. Empty size gives A_0=Δ_0=1 and T_0=0. The one-entry shifted B determinant equals y_(r+1).",
+        "correspondence": {
+          "conclusion": "There exists a single R>0 for which the Jacobi sequences of every such measure remain strictly Fibonacci positive at every time in (−R,0].",
+          "correspondence": "The Lean binders encode the common interval. Finite matrices implement the one-based determinants and the measure integrals implement the moments in the explicit Toda solution.",
+          "definitions": "Definition 2.5 and §4.1 identify strict positivity of the word evaluations with the two determinant families. Section 7.2 obtains the time-dependent pair from two Hankel matrices of the tilted Stieltjes measure.",
+          "hypotheses": "The initial measure has infinite support in [0,∞) and all moments finite, and its initial Jacobi sequences satisfy every A and shifted B inequality strictly.",
+          "reviewer": "site-review-4wuWQHrG3GPho8VK5MsvU2u3M1_EcwS9Ud9eVYkQIqo",
+          "scope": "This is the dynamical preservation question in Problem 7.5. Problem 7.4 asks for characterization of moment sequences and measures, and Example 7.3 establishes preservation for one Poisson trajectory.",
+          "source_statement": "The preservation question is Problem 7.5 in §7.2, p. 38 of Petrov and Scott’s arXiv:2412.21126v2, with the Toda solution in equation (7.5), p. 37."
+        },
+        "dependencies": "The correspondence uses equations (2.10), (2.11), (7.5), Definition 4.1 and Theorem 7.1. The frozen Lean file elaborates with Lean 4.35.0 and Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "Times and Jacobi entries are real, with positive one-based Jacobi indices and nonnegative sizes and shifts. The Borel measures on ℝ give zero mass to the negative half-line.",
+        "evidence": {
+          "audit_sha256": "7a46acc5b0a06d2bff6d84581c47f07c33fe73b51d76a116fb693c46686b53dd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "12e2da9cd6534472e6cf0e8bd479e748fd3966ba8a997b901b20338d4b4dc55f"
+        },
+        "nonvacuity": "The intensity-one Poisson law has infinite support, finite moments of all orders and Fibonacci-positive parameters at time zero by Example 7.3. Positive Hankel Gram forms ensure the general formulas are defined.",
+        "preparer": "site-publication-9f24a0bcb9049387f7dab1105bc8e8e6d0a9302b",
+        "reviewer": "site-review-4wuWQHrG3GPho8VK5MsvU2u3M1_EcwS9Ud9eVYkQIqo",
+        "source_sha256": "7cd4bcefbe88126cd067c288ba2d386dcef9c30795245be42df849d2f03855fe",
+        "target_digest": "3f0fe38a3da501fbbd98ea0777fcf2258514fdb19530fe028d7169b5b3fdeecd"
+      },
       "source": {
         "authors": [
           "Leonid Petrov",
@@ -35,7 +59,7 @@
         "revision": "9f24a0bcb9049387f7dab1105bc8e8e6d0a9302b",
         "sha256": "7cd4bcefbe88126cd067c288ba2d386dcef9c30795245be42df849d2f03855fe"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3f0fe38a3da501fbbd98ea0777fcf2258514fdb19530fe028d7169b5b3fdeecd"
     }
   }
