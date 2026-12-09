@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-064217-1F09-PetrovScottTodaFlowFibonacciPositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is there an $R>0$ such that, for every Stieltjes measure $\\nu$ whose initial Jacobi parameters $(\\vec x(0),\\vec y(0))$ are Fibonacci positive, the Toda parameters $(\\vec x(\\varrho),\\vec y(\\varrho))$ are Fibonacci positive for every $\\varrho\\in(-R,0]$?",
+          "title": "Petrov–Scott Problem 7.5 on the Toda flow and Fibonacci positivity",
+          "value": "The Toda flow preserves total positivity of the Jacobi matrix for nonpositive times. This question asks whether the flow also preserves the determinant inequalities for all Young–Fibonacci clone Schur evaluations on a left neighborhood of zero."
+        },
+        "zh": {
+          "statement": "是否存在 $R>0$，使得对每个初始 Jacobi 参数 $(\\vec x(0),\\vec y(0))$ 具有 Fibonacci 正性的 Stieltjes 测度 $\\nu$，其 Toda 参数 $(\\vec x(\\varrho),\\vec y(\\varrho))$ 对所有 $\\varrho\\in(-R,0]$ 仍具有 Fibonacci 正性？",
+          "title": "Toda 流能否保持 Fibonacci 正性（Petrov–Scott 第 7.5 题）",
+          "value": "Toda 流在非正时间保持 Jacobi 矩阵的全正性。本题问在零点的一个左邻域内，这个流能否同时保持 Young–Fibonacci 格上所有克隆 Schur 函数对应的行列式不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Leonid Petrov",
+          "Jeanne Scott"
+        ],
+        "locator": "arXiv:2412.21126v2, Problem 7.5, §7.2, printed and PDF p. 38. The Toda solution is equation (7.5) on p. 37.",
+        "path": "README.md",
+        "prior_credit": "Petrov and Scott pose Problem 7.5. Theorem 7.1 gives the Stieltjes correspondence used to define the Toda trajectory, and Example 7.3 gives preservation along the Poisson trajectory starting at intensity one.",
+        "revision": "9f24a0bcb9049387f7dab1105bc8e8e6d0a9302b",
+        "sha256": "7cd4bcefbe88126cd067c288ba2d386dcef9c30795245be42df849d2f03855fe"
+      },
+      "state": "preparing",
+      "target_digest": "3f0fe38a3da501fbbd98ea0777fcf2258514fdb19530fe028d7169b5b3fdeecd"
+    }
+  }
 }
